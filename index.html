@@ -1111,7 +1111,7 @@ body.skin-king   .hd-avatar .cp-ov::after { background-image: radial-gradient(el
 <div class="login-overlay" id="loginOverlay">
   <div class="login-box">
     <div class="login-title">斗魂竞技场</div>
-    <div class="web-update-time">网页版更新时间：2026-11-14 15:48:00</div>
+    <div class="web-update-time">网页版更新时间：2026-12-31 10:20:00</div>
     <div class="login-tabs">
       <button class="login-tab active" id="tabLogin" type="button" onclick="switchTab('login')">登录</button>
       <button class="login-tab" id="tabRegister" type="button" onclick="switchTab('register')">注册</button>
@@ -1132,7 +1132,7 @@ body.skin-king   .hd-avatar .cp-ov::after { background-image: radial-gradient(el
     <div class="login-error" id="loginError"></div>
     <div class="login-download">
       <a class="download-btn" id="dlBtn" href="download/LoLArena.exe" download>下载 Windows 桌面版</a>
-      <div class="download-time">桌面版更新时间：2026-11-14 06:10:00</div>
+      <div class="download-time">桌面版更新时间：2026-12-31 10:20:00</div>
     </div>
   </div>
 </div>
@@ -1601,7 +1601,8 @@ function waitAll(list) {
 function withTimeout(p, ms) {
   return new Promise(function (resolve) {
     var done = false;
-    var fin = function () { if (!done) { done = true; resolve(); } };
+    /* v148: 透传 Promise 的结果值（调用方需要知道绑定是否成功）；超时则 resolve(undefined) */
+    var fin = function (v) { if (!done) { done = true; resolve(v); } };
     setTimeout(fin, ms);
     if (p && typeof p.then === "function") p.then(fin, fin);
     else fin();
